@@ -222,6 +222,15 @@
   .btn-link:hover { background: var(--brand-soft); }
   .badge-you { color: var(--brand-ink); font-size: 11px; font-weight: 600; }
 
+  /* Rekrutan Oktober (elemen ke-5 deSE) */
+  .bln-list { display: flex; flex-direction: column; gap: 16px; }
+  .bln-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 13.5px; }
+  .bln-n { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bln-n b { color: var(--ink); font-size: 15px; }
+  .bln-bar { height: 9px; border-radius: 999px; background: var(--grid); margin: 7px 0 6px; overflow: hidden; }
+  .bln-bar span { display: block; height: 100%; border-radius: 999px; background: var(--brand); }
+  .bln-names { font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+  .se-bln { font-size: 11px; color: var(--muted); margin-top: 2px; }
   .foot { margin-top: 26px; text-align: center; font-size: 11.5px; color: var(--muted); }
 </style>
 </head>
@@ -313,6 +322,12 @@
           <div class="r-row"><span class="k">Sisa target</span><b class="nSisa">—</b></div>
         </div>
       </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3>Rekrutan Oktober</h3>
+      <p class="csub">SE yang masuk di bulan terakhir periode rekrutmen (1 Agu – 31 Okt 2026)</p>
+      <div id="perBulan" class="bln-list"></div>
     </div>
 
     <div class="note">
@@ -487,7 +502,7 @@
     'UWAYSALL1277':'10zjIXWCoFPp5txl9_rx7Xw2VBwHdqIs9','WAHIDIN1521':'1jbdmXedf2rbCHdyMB_05CdPhKYXkg5rg',
     'ZAINAL1022':'1eH5eIDlNB54B2AAftrxW7Su57QaRCRVo'
   };
-  /* SE yang sudah disubmit tiap DE: [nama SE, folderId, adaCV(1/0), idGlobemerce('' bila belum)] */
+  /* SE yang sudah disubmit tiap DE: [nama SE, folderId, adaCV(1/0), idGlobemerce('' bila belum), 'Okt' bila rekrutan Oktober] */
   /* Terverifikasi Drive (sapu penuh 27 folder DE, berpaginasi) + Globemerce, 16 Okt 2026.
      19 Okt 2026: sapu ulang penuh 28 folder DE — DE baru MIRAA1391 (kosong); di ZAINAL1022 kandidat baru
      Melati Sulistiyo Ningrum (ada CV) & Sephia Tri Ayumi (folder masih kosong).
@@ -517,29 +532,34 @@
      folder DE AQLI1842, 3 Nov), Tri Putra (di folder DE ANDIKRNAWAN1468) & Aditya (folder sendiri, 3 Nov), Indra & Daru (di folder
      DE RIZAL1719, 3 Nov), Bagus Kresna (CV + portofolio di folder DE DAYAT1216, 2 Nov), Ade (CV di folder DE LINAMAHFIROH1474,
      5 Nov) -> folderId = folder DE bila berkas langsung di folder DE. SE baru: Laelatul Masrofah = J1348 (DE MIRAA1391, dari DE
-     Miraa; belum ada folder/CV). */
+     Miraa; belum ada folder/CV).
+     1 Des 2026 (sapuan ulang SEMUA jenis file, 29 folder DE + sub-folder, berpaginasi; dicek silang query createdTime/
+     modifiedTime): tidak ada folder/berkas/kandidat baru sejak 5 Nov (WIB 6 Nov, CV Ade). Ditambah elemen ke-5 'Okt' =
+     REKRUTAN OKTOBER (keputusan BL): SE yang folder/berkasnya pertama masuk Drive di Oktober (Jessy, Melati, Sephia, Reka,
+     Jenita, Gloria, Ubay, Hafid, Hakam) + SE yang masuk sesudah periode ditutup 31 Okt (Aunurrofiq, Tri Putra, Aditya, Indra,
+     Daru, Bagus Kresna, Ade, Laelatul) -> 17 SE. SE lain tidak diberi tanda bulan. */
   var deSE = {
     'ALDIALFIAN1205':[['Ikmal','10pfGUqNfx9o0FWej-751VuYFWZgm57QV',1,'Kemal1298'],['Nadja','1mNFFrgLuCxvUFV65ouxi2gqADVy3NNyV',1,'Nadjalaxmi1297'],['Farid Kybernanta','1NzozGkwDEWC3RvAW0v797BkZ8OYsMhK5',1,'KYBERNANTA1294'],['Humam','1bTSkN9ylGOKGKww5ys0YhYyOL9w10PzO',1,'Humam1300'],['Akhmad Saefulloh','1p9fe7l6gkgfxQ4S0fydmDUunrtEvmTcm',1,'Saefllh1318'],['Fitria','17QfBDeqVZoDP7yaESzHqCT6-SaPYOHRI',1,'FitriaPutri1296']],
-    'ZAINAL1022':[['Sonya','1ntrsXVBLUQ_Qq8Df9tqJPtOw4r3dp-sn',1,'Sonya1305'],['Bayu Aditia','1cL50jhB8PTkjJv6KBdJh9t4CHeOT4_7o',1,'BayuAditia1311'],['Melati Sulistiyo Ningrum','1nxIt4jHpYuQCOorNRs7TJ8Wm2ExgmUlq',1,'Melati1332'],['Sephia Tri Ayumi','1Qb7Dyt6iEga5B2_5x2A_NUqp8eAvVnTo',1,'AYUMI1336']],
-    'MIRAA1391':[['Reka Tiyasayu Sapitri','1G4pwe9A1dxX4b3y2h6UfQmd3ROQxFHYi',1,'Rekatiyas1334'],['Laelatul Masrofah','',0,'J1348']],
-    'APDINAAW1292':[['David Abdurrokhman','1MPluhrGywtjfHt6cYEIS2FP0_5R7-2ta',1,'abdurguns1284'],['Fajar Rizki H.','1_cqoaZ2fyPY8iAHns_rKilHpwqPkAEgD',1,'Fajarrizki1286'],['Gloria Aditya Mahardika','1ZjTT8s__BP1zc-AcsioDtzZ9hGFYmbJw',1,''],['Ubaidillah Sulthon (Ubay)','1pBGx-3yujIWYP-RN_m_m704dLvAbzmDe',1,'sulthon1287']],
-    'SATIA1764':[['Syahri','1ZAd5onJLtfHPPILBBU96cCfNSvCm1ri_',1,'Syahri1304'],['Justin','1HIK9e-vUnDdwZl8atgKhh1YtvX1LZZBh',1,'JUSTIN1301'],['Nabila','1XHZk5HfvSVbMMcL5OOCNMwKhsFxyR4UL',1,'NABILA1317'],['Gilang','1X3cn0QJAVymJRX-HklqE9c_WUoAKTBC_',0,''],['Hafid Yoga Panuntun','16vhsGCB0MyfmI7_Xh97TPGHHUHvaJz9s',1,'J1346'],['Hakam Umam Thoriq','1ls7RSdiLOPU21541aG5IEJp9_5jNvpYd',1,'J1347']],
+    'ZAINAL1022':[['Sonya','1ntrsXVBLUQ_Qq8Df9tqJPtOw4r3dp-sn',1,'Sonya1305'],['Bayu Aditia','1cL50jhB8PTkjJv6KBdJh9t4CHeOT4_7o',1,'BayuAditia1311'],['Melati Sulistiyo Ningrum','1nxIt4jHpYuQCOorNRs7TJ8Wm2ExgmUlq',1,'Melati1332','Okt'],['Sephia Tri Ayumi','1Qb7Dyt6iEga5B2_5x2A_NUqp8eAvVnTo',1,'AYUMI1336','Okt']],
+    'MIRAA1391':[['Reka Tiyasayu Sapitri','1G4pwe9A1dxX4b3y2h6UfQmd3ROQxFHYi',1,'Rekatiyas1334','Okt'],['Laelatul Masrofah','',0,'J1348','Okt']],
+    'APDINAAW1292':[['David Abdurrokhman','1MPluhrGywtjfHt6cYEIS2FP0_5R7-2ta',1,'abdurguns1284'],['Fajar Rizki H.','1_cqoaZ2fyPY8iAHns_rKilHpwqPkAEgD',1,'Fajarrizki1286'],['Gloria Aditya Mahardika','1ZjTT8s__BP1zc-AcsioDtzZ9hGFYmbJw',1,'','Okt'],['Ubaidillah Sulthon (Ubay)','1pBGx-3yujIWYP-RN_m_m704dLvAbzmDe',1,'sulthon1287','Okt']],
+    'SATIA1764':[['Syahri','1ZAd5onJLtfHPPILBBU96cCfNSvCm1ri_',1,'Syahri1304'],['Justin','1HIK9e-vUnDdwZl8atgKhh1YtvX1LZZBh',1,'JUSTIN1301'],['Nabila','1XHZk5HfvSVbMMcL5OOCNMwKhsFxyR4UL',1,'NABILA1317'],['Gilang','1X3cn0QJAVymJRX-HklqE9c_WUoAKTBC_',0,''],['Hafid Yoga Panuntun','16vhsGCB0MyfmI7_Xh97TPGHHUHvaJz9s',1,'J1346','Okt'],['Hakam Umam Thoriq','1ls7RSdiLOPU21541aG5IEJp9_5jNvpYd',1,'J1347','Okt']],
     'FANDU1196':[['Amirul Amal Lubis','1ZrHUT9kTKIJUviQxpEFsrconTuW2BbAx',1,'amirulamallubis1299'],['Amanda Purbaningrum P. A.','1mOIMW8EC9KSaThZwx0EyaC6yKbqsbmgh',1,'didaw1328']],
     'ROIHANPRABOWO1753':[['Syarifudin W.','1os2ZHmMjQ97t5wss4sNxeqdQtaVZ92Dp',1,'syarif1309']],
     'SAFUAN1372':[['Edo Farid Rukmana','1Tr5ffOKRtKLdDAyUY-0zbXZHcXjz9I9l',1,'edoofr1308']],
-    'HENDRI1551':[['Jenita Indri','1LEURj690TofG7wRXdK8HE4XwO9WtB92D',1,'Jenita1321']],
-    'AQLI1842':[['Mokhammad Aunurrofiq','1IBoTxjXnvQQ_L49cNxjrBumSUeGMVXmq',1,'Jack1335']],
+    'HENDRI1551':[['Jenita Indri','1LEURj690TofG7wRXdK8HE4XwO9WtB92D',1,'Jenita1321','Okt']],
+    'AQLI1842':[['Mokhammad Aunurrofiq','1IBoTxjXnvQQ_L49cNxjrBumSUeGMVXmq',1,'Jack1335','Okt']],
     'MUSLI1636':[['Fadhillah Fikri','18DWgvVnhjAvutUQAlEHfB65vWe4HpoWJ',1,'FADHILFIKRI1310']],
     'FUAD1233':[['Willy Hamdani','1N3UbZpr8oHispQwQ1sFkVLuJYZLiSOcz',1,'WillyH1312']],
     'DENNI1259':[['Bagus (Restu B. D. Santiso)','1SWNBsgGzHKOIHTa6jZcQ0ygA-o-zMtCx',1,'Restu1240'],['Soleh','1oYFYpO6yBZA2MCqYar7Uo00v4ZcLaHZI',1,'Sholeh1253'],['Fandi','1mqBY5fDA7qQdwIhDAU9zGrF-15r9S3j1',1,'FANDI1326'],['Al Kautsar (Asa)','1ToOKKJLk4qojP6HohRpSd5I0y6ADcn-5',1,'ALKAUTSAR1329'],['Maharani','1xvQ9Zh1XP1zdSaZfRDMK_Xp4VAL4eXmZ',1,'Rani1243']],
-    'RIZAL1719':[['Tri Andini','1pdIk5HOWrFBKzU0cWdZnpf-xy8GuDa-U',1,'NOVI1303'],['Indra Sukmana','1pdIk5HOWrFBKzU0cWdZnpf-xy8GuDa-U',1,'J1285'],['Daru Sosetyoning Pamuncak','1pdIk5HOWrFBKzU0cWdZnpf-xy8GuDa-U',1,'J1345']],
-    'ANDIKRNAWAN1468':[['Tri Putra Satria Jati','1C69tjtFflT10ECgr8GsVstUB_cYOPnHA',1,'J1342'],['Aditya Alfian Darmawan','1IpeGsiGyPWNL0PO_13em91QxVJNr2nuY',1,'J1343']],
+    'RIZAL1719':[['Tri Andini','1pdIk5HOWrFBKzU0cWdZnpf-xy8GuDa-U',1,'NOVI1303'],['Indra Sukmana','1pdIk5HOWrFBKzU0cWdZnpf-xy8GuDa-U',1,'J1285','Okt'],['Daru Sosetyoning Pamuncak','1pdIk5HOWrFBKzU0cWdZnpf-xy8GuDa-U',1,'J1345','Okt']],
+    'ANDIKRNAWAN1468':[['Tri Putra Satria Jati','1C69tjtFflT10ECgr8GsVstUB_cYOPnHA',1,'J1342','Okt'],['Aditya Alfian Darmawan','1IpeGsiGyPWNL0PO_13em91QxVJNr2nuY',1,'J1343','Okt']],
     'WAHIDIN1521':[['Mitta Paranesti','1yWVZBuGNSajtPjIhW1QGT5JHv2bj_jC_',1,'Mitta1319']],
     'RIFAI1520':[['Febriana Eka Putri','1W_X61C5UE8wlzPLml6ei88K5hgYojHqC',1,'FebrianaEkaPutri1315']],
     'RIOARRIDHO1204':[['Dyah Annisa L','1KY7cR6EjC41vm0nQomTrogICtsYm8VBa',1,'SYFA1316']],
-    'DAUS1615':[['Jessy Ayu Rahardian Al Fath','13D4Xsg7NuaFzdz8CtqlpYi35gkgU8v1L',1,'Jessy1333']],
-    'DAYAT1216':[['Bagus Kresna Djatmiko','1pPJAPAq6sd4huTRh2d34TZmPlkaEO9rT',1,'J1313']],
-    'LINAMAHFIROH1474':[['Ade Saputra Mulyono','1z5aaE-2fUFpD1Pswt0DpMc3xmZ7m-rUg',1,'J1252']],
+    'DAUS1615':[['Jessy Ayu Rahardian Al Fath','13D4Xsg7NuaFzdz8CtqlpYi35gkgU8v1L',1,'Jessy1333','Okt']],
+    'DAYAT1216':[['Bagus Kresna Djatmiko','1pPJAPAq6sd4huTRh2d34TZmPlkaEO9rT',1,'J1313','Okt']],
+    'LINAMAHFIROH1474':[['Ade Saputra Mulyono','1z5aaE-2fUFpD1Pswt0DpMc3xmZ7m-rUg',1,'J1252','Okt']],
     'RENALDO1368':[['Bayu Rahmanto','1h4HIfiRn_WnSGbXTkGgVR74ecnCJzOn7',1,'J1324']]
   };
   /* Dua angka ini dulu ditulis tetap di HTML dan sempat basi berminggu-minggu
@@ -559,6 +579,7 @@
   /* Semua angka rekrutmen dihitung dari deSE di atas, supaya tidak ada lagi angka tulis-tangan
      yang tertinggal saat data SE diperbarui. Ubah TGL_VERIF setiap kali Drive/Globemerce dicek ulang. */
   var TGL_VERIF = '1 Des 2026';
+  var BULAN_REKRUT = { Okt:'Oktober' };
   (function(){
     var kand = 0, cv = 0, id = 0, lengkap = 0, submit = 0;
     var cvTanpaId = [], idTanpaCv = [], kosong = [];
@@ -595,6 +616,24 @@
     if (kosong.length) t.push(kosong.join(', ') + ' (belum keduanya)');
     var pt = document.getElementById('perluTindak');
     if (pt) pt.textContent = t.length ? t.join(' · ') + '.' : 'tidak ada.';
+
+    /* Rekrutan Oktober: entri deSE yang elemen ke-5-nya 'Okt'. */
+    var okt = { n:0, lengkap:0, nama:[], kurang:[] };
+    Object.keys(deSE).forEach(function(de){
+      (deSE[de] || []).forEach(function(s){
+        if (s[4] !== 'Okt') return;
+        var nm = s[0].split(' (')[0];
+        okt.n++; okt.nama.push(nm);
+        if (s[2] && s[3]) okt.lengkap++;
+        else okt.kurang.push(nm + ' (' + (!s[2] && !s[3] ? 'CV & ID belum' : (!s[2] ? 'CV belum' : 'ID belum')) + ')');
+      });
+    });
+    var pb = document.getElementById('perBulan');
+    if (pb) pb.innerHTML = '<div class="bln-row"><div class="bln-top"><b>Oktober 2026</b>' +
+      '<span class="bln-n"><b>' + okt.n + '</b> SE · ' + okt.lengkap + ' lengkap (CV + ID)</span></div>' +
+      '<div class="bln-bar"><span style="width:' + (okt.n ? okt.lengkap / okt.n * 100 : 0).toFixed(1) + '%"></span></div>' +
+      '<div class="bln-names">' + (okt.nama.join(', ') || '—') + '</div>' +
+      (okt.kurang.length ? '<div class="bln-names" style="margin-top:6px">Belum lengkap: <b>' + okt.kurang.join(', ') + '</b></div>' : '') + '</div>';
   })();
 
   var deList = document.getElementById('deList');
@@ -616,7 +655,8 @@
         var cv = s[2] ? '<span class="pill pill-good">📄 Ada CV</span>' : '<span class="pill pill-warn">CV belum ada</span>';
         var idb = s[3] ? '<span class="pill pill-brand">🆔 '+s[3]+'</span>' : '<span class="pill pill-warn">ID belum ada</span>';
         var fl = s[1] ? '<a class="lnk" href="'+FBASE+s[1]+'" target="_blank" rel="noopener">Buka folder →</a>' : '<span class="pill pill-warn">Folder belum ada</span>';
-        return '<tr><td>'+s[0]+'</td><td>'+cv+'</td><td>'+idb+'</td><td style="text-align:right">'+fl+'</td></tr>';
+        var bln = BULAN_REKRUT[s[4]] ? '<div class="se-bln">Rekrutan '+BULAN_REKRUT[s[4]]+'</div>' : '';
+        return '<tr><td>'+s[0]+bln+'</td><td>'+cv+'</td><td>'+idb+'</td><td style="text-align:right">'+fl+'</td></tr>';
       }).join('');
       body = '<table class="ref"><thead><tr><th>Nama SE</th><th>CV/Portofolio</th><th>ID Globemerce</th><th style="text-align:right">Folder</th></tr></thead><tbody>'+rows+'</tbody></table>'+
         '<div class="de-actions"><a class="btn-link" href="'+folderUrl+'" target="_blank" rel="noopener">📁 Buka folder Drive DE</a></div>';
