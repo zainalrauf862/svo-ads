@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Cek akun iklan baru, 1 Des 2026. HANYA MEMBACA: tidak mengubah accounts.json, dashboard, atau data apa pun.
 # Membandingkan semua akun iklan yang bisa dibaca token (System User zaratechdasboard) dengan accounts.json,
-# lalu menampilkan akun yang BELUM terdaftar di dashboard beserta belanja November & Desember-nya.
+# lalu menampilkan akun yang BELUM terdaftar di dashboard beserta belanja Oktober, November & Desember-nya.
 # Token dibaca dari /opt/svo-ads/token.txt dan tidak pernah dicetak.
 python3 - /opt/svo-ads/token.txt /opt/svo-ads/accounts.json <<'PY'
 import json, sys, datetime, urllib.request, urllib.error, urllib.parse
@@ -61,9 +61,9 @@ baru = sorted(a for a in akun if a not in ACC)
 print('== AKUN BARU (belum ada di dashboard): %d' % len(baru))
 for aid in baru:
     nama, st, src = akun[aid]
-    print('   %-17s %-38s | %-10s | Nov %s | Des %s' % (
-        aid, nama[:38], STATUS.get(st, st), belanja(aid, '2026-11-01', '2026-11-30'),
-        belanja(aid, '2026-12-01', kini)))
+    print('   %-17s %-38s | %-10s | Okt %s | Nov %s | Des %s' % (
+        aid, nama[:38], STATUS.get(st, st), belanja(aid, '2026-10-01', '2026-10-31'),
+        belanja(aid, '2026-11-01', '2026-11-30'), belanja(aid, '2026-12-01', kini)))
 hilang = sorted(a for a in ACC if a not in akun)
 print('== Akun di dashboard yang TIDAK terlihat lagi oleh token: %d' % len(hilang))
 for aid in hilang:
