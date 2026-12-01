@@ -167,12 +167,13 @@
      - J1347 (Hakam Umam Thoriq) & J1346 (Hafid Yoga Panuntun), DE Satia; J1252 (Ade Saputra Mulyono, DE Lina Mahfiroh):
        akun iklan masuk BM 2 Nov, aturan yang sama. sulthon1287 (Ubaidillah Sulthon, DE Apdina) sudah dicatat dengan aturan
        yang sama, tetapi akun iklannya ditunda: ID yang dikirim (985351379791461) ternyata akun Fajarrizki1286.
+     - J1348 (Laelatul Masrofah, DE Miraa): SE baru, akun iklan didaftarkan 1 Des 2026; aturan yang sama.
        Mulai Oktober atau November ditentukan MIN_BELANJA_SE di bawah. */
   var LUAR_PROGRAM={'2026-09':['Saefllh1318','JUSTIN1301','didaw1328','ALKAUTSAR1329',
                               'abdurguns1284','Melati1332','AYUMI1336','Rekatiyas1334','Mitta1319',
                               'edoofr1308','Jack1335','Jenita1321',
                               'J1342','J1343','J1285','J1345','J1313','J1324',
-                              'J1347','J1346','J1252','sulthon1287']};
+                              'J1347','J1346','J1252','sulthon1287','J1348']};
 
   /* Aturan Branch Leader (17 Okt 2026): SE yang belanja September-nya tidak mencapai Rp10 juta
      tidak dimunculkan di September; ia dihitung ikut mulai Oktober. Berlaku otomatis untuk
@@ -184,7 +185,7 @@
      SE lama di Oktober tidak terkena (tetap: asal ada belanja). */
   var MIN_BELANJA_SE={'2026-10':{'J1342':10000000,'J1343':10000000,'J1285':10000000,'J1345':10000000,
                                   'J1313':10000000,'J1347':10000000,'J1346':10000000,
-                                  'J1252':10000000,'sulthon1287':10000000}};
+                                  'J1252':10000000,'sulthon1287':10000000,'J1348':10000000}};
   function minBelanja(a,k){return Math.max(MIN_BELANJA[k]||0,(MIN_BELANJA_SE[k]||{})[a.se]||0);}
 
   /* Daftar bulan dari data.json. Fallback ke skema lama bila server belum di-update. */
