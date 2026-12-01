@@ -225,6 +225,10 @@
      bulan lain = ada belanja). Bulan berjalan memakai syarat yang sama, supaya label tidak bergeser
      saat bulan itu tutup. SE yang belum belanja sama sekali belum diberi label. */
   var MASA_KLAIM=3;
+  /* Batas akhir masa klaim program (keputusan BL 1 Des 2026): tidak ada klaim untuk Januari 2027 dan seterusnya.
+     Masa 3 bulan yang melewati Desember dipotong di Desember, mis. SE yang masuk Oktober tetapi Oktobernya tidak
+     belanja (mulai November) hanya bisa klaim November & Desember. */
+  var KLAIM_TERAKHIR='2026-12';
   /* Bulan yang klaimnya SUDAH diajukan -> dicoret di label SE yang ikut klaim itu.
      Peserta klaim September = 18 SE di berkas "Klaim September 2026" (manifest.json), email terkirim (konfirmasi BL 27 Okt 2026).
      Peserta klaim Oktober = 31 SE di berkas "Klaim Oktober 2026" (manifest.json), email terkirim 27 Nov 2026 11:01
@@ -293,9 +297,11 @@
     var y=+mulai.slice(0,4),mm=+mulai.slice(5,7),out=[];
     for(var j=0;j<MASA_KLAIM;j++){
       var k=y+'-'+('0'+mm).slice(-2),nama=NAMA_BLN[mm-1];
+      if(k>KLAIM_TERAKHIR)break;   /* 'YYYY-MM' bisa dibandingkan sebagai teks */
       out.push((KLAIM_DIAJUKAN[k]||[]).indexOf(a.se)>-1?'<s title="sudah diklaim">'+nama+'</s>':nama);
       mm++;if(mm>12){mm=1;y++;}
     }
+    if(!out.length)return '<span class="bln" title="Bulan mulainya sesudah batas klaim Desember 2026">(lewat batas klaim)</span>';
     return '<span class="bln">('+out.join(', ')+')</span>';
   }
 
